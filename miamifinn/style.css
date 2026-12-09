@@ -1,0 +1,427 @@
+/* =====================================================
+   MIAMIFINN – Custom styles on top of Bootstrap 5
+   Student project: Miami neon x Finnish summer
+   Supports dark (default) + light mode
+   ===================================================== */
+
+/*
+   CSS VARIABLES – DARK THEME (default)
+*/
+:root {
+  /* Brand colours */
+  --pink: #ff4fa3;
+  --purple: #7b2ff7;
+  --blue: #00c2ff;
+  --orange: #ff8a3d;
+  --yellow: #ffd166;
+
+  /* Backgrounds */
+  --bg: #0a0710;
+  --card: #171024;
+  --border: #2a1f3f;
+  --input-bg: #0a0710;
+  --navbar-bg: rgba(10, 7, 16, 0.95);
+
+  /* Text */
+  --text: #ffffff;
+  --muted: #bbbbbb;
+  --footer-text: #aaaaaa;
+
+  /* Gradients */
+  --grad: linear-gradient(135deg, var(--orange), var(--pink) 45%, var(--purple));
+  --grad-miami: linear-gradient(160deg, var(--orange), var(--pink));
+  --grad-vice: linear-gradient(160deg, var(--purple), var(--blue));
+  --grad-street: linear-gradient(160deg, #111111, var(--purple));
+  --grad-sunset: linear-gradient(160deg, var(--pink), var(--orange) 60%, var(--yellow));
+
+  /* Effects */
+  --glow-pink: 0 0 20px rgba(255, 79, 163, 0.45);
+  --glow-pink-strong: 0 0 28px rgba(255, 79, 163, 0.75);
+  --glow-purple: 0 8px 28px rgba(123, 47, 247, 0.5);
+  --shadow-logo: drop-shadow(0 0 16px rgba(255, 79, 163, 0.7));
+
+  /* Typography */
+  --font-display: Impact, "Arial Black", sans-serif;
+  --font-body: "Segoe UI", Helvetica, Arial, sans-serif;
+  --letter-spacing: 0.08em;
+
+  /* Sizing */
+  --card-img-height: 220px;
+  --tile-min-height: 140px;
+  --radius: 6px;
+}
+
+/*
+   LIGHT THEME
+   Activated when the checkbox #theme-toggle is checked
+   (pure CSS – no JavaScript needed)
+*/
+html:has(#theme-toggle:checked) {
+  --bg: #f5f0f8;
+  --card: #ffffff;
+  --border: #d9cce8;
+  --input-bg: #ffffff;
+  --navbar-bg: rgba(255, 255, 255, 0.95);
+
+  --text: #1a1225;
+  --muted: #6b5b7a;
+  --footer-text: #6b5b7a;
+
+  --glow-pink: 0 0 16px rgba(255, 79, 163, 0.3);
+  --glow-pink-strong: 0 0 22px rgba(255, 79, 163, 0.45);
+  --glow-purple: 0 6px 20px rgba(123, 47, 247, 0.25);
+  --shadow-logo: drop-shadow(0 0 10px rgba(255, 79, 163, 0.5));
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: #f5f0f8;
+    --card: #ffffff;
+    --border: #d9cce8;
+    --input-bg: #ffffff;
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+
+    --text: #1a1225;
+    --muted: #6b5b7a;
+    --footer-text: #6b5b7a;
+
+    --glow-pink: 0 0 16px rgba(255, 79, 163, 0.3);
+    --glow-pink-strong: 0 0 22px rgba(255, 79, 163, 0.45);
+    --glow-purple: 0 6px 20px rgba(123, 47, 247, 0.25);
+    --shadow-logo: drop-shadow(0 0 10px rgba(255, 79, 163, 0.5));
+  }
+}
+
+/*Base*/
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/*Logo (gradient text + thin black outline)
+Uses drop-shadow so the neon gradient stays visible*/
+.logo {
+  font-family: var(--font-display);
+  letter-spacing: var(--letter-spacing);
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  /* Thin black outline around the letters (keeps the gradient) */
+  filter:
+    drop-shadow(0.6px 0.6px 0 #000)
+    drop-shadow(-0.6px -0.6px 0 #000)
+    drop-shadow(0.6px -0.6px 0 #000)
+    drop-shadow(-0.6px 0.6px 0 #000);
+}
+
+/*Theme toggle switch*/
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  margin-left: 0.75rem;
+}
+
+.theme-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-toggle .slider {
+  width: 44px;
+  height: 24px;
+  background: var(--border);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.25s;
+}
+
+.theme-toggle .slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* When checked - light mode - moves knob */
+#theme-toggle:checked + .slider {
+  background: var(--pink);
+}
+
+#theme-toggle:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.theme-toggle .icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/*Navbar*/
+.navbar {
+  background-color: var(--navbar-bg) !important;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.navbar .nav-link {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: var(--letter-spacing);
+  font-weight: 600;
+  color: var(--text) !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--pink) !important;
+}
+
+.navbar-toggler {
+  border-color: var(--pink);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+html:has(#theme-toggle:checked) .navbar-toggler-icon {
+  filter: none;
+}
+
+/*Buttons*/
+.btn-miami {
+  background: var(--grad);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: var(--glow-pink);
+}
+
+.btn-miami:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--glow-pink-strong);
+}
+
+/* Hero section*/
+.hero {
+  min-height: 85vh;
+  background: radial-gradient(
+    circle at 50% 60%,
+    #ffb347 0%,
+    var(--pink) 22%,
+    var(--purple) 50%,
+    var(--bg) 80%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/*Page title bar*/
+.page-title {
+  background: var(--grad);
+  color: #fff;
+}
+
+.page-title h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+}
+
+/*Section titles*/
+.section-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+}
+
+/*
+   Product cards
+*/
+.product-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow-purple);
+}
+
+.product-card .card-img-top {
+  height: var(--card-img-height);
+  object-fit: contain;
+  background: radial-gradient(circle, #3a1a5c, #0a0710);
+  padding: 0.5rem;
+}
+
+.product-card .card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.price {
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/*
+   Gradient placeholder art
+   (used when a product has no real image)
+*/
+.art {
+  height: var(--card-img-height);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.art0 { background: var(--grad-miami); }
+.art1 { background: var(--grad-vice); }
+.art2 { background: var(--grad-street); }
+.art3 { background: var(--grad-sunset); }
+
+/*
+   Campaign / story tiles
+*/
+.tile {
+  min-height: var(--tile-min-height);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  text-transform: uppercase;
+  color: #fff;
+  transition: transform 0.25s;
+}
+
+.tile:hover {
+  transform: scale(1.03);
+}
+
+.s0 { background: linear-gradient(120deg, var(--orange), var(--pink)); }
+.s1 { background: linear-gradient(120deg, var(--purple), var(--blue)); }
+.s2 { background: linear-gradient(120deg, #0a0710, var(--purple) 70%, var(--pink)); }
+
+/*
+   Forms
+*/
+.form-control {
+  background-color: var(--input-bg);
+  border: 1px solid var(--purple);
+  color: var(--text);
+}
+
+.form-control:focus {
+  background-color: var(--input-bg);
+  border-color: var(--pink);
+  color: var(--text);
+  box-shadow: 0 0 0 0.2rem rgba(255, 79, 163, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+.form-label {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+/*
+   Footer
+*/
+.footer {
+  border-top: 1px solid var(--border);
+  color: var(--footer-text);
+  font-size: 0.85rem;
+}
+
+/*
+   Lookbook / lifestyle images
+*/
+.look-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  box-shadow: var(--glow-purple);
+  transition: transform 0.3s;
+}
+
+.look-img:hover {
+  transform: scale(1.01);
+}
+
+/*
+   Utility
+*/
+.text-muted {
+  color: var(--muted) !important;
+}
+
+/*
+   MOBILE IMPROVEMENTS
+*/
+@media (max-width: 767.98px) {
+  .hero {
+    min-height: 70vh;
+    padding: 2rem 1rem;
+  }
+
+  .hero .logo {
+    font-size: clamp(2.4rem, 14vw, 4.5rem);
+  }
+
+  .product-card .card-img-top,
+  .art {
+    height: 180px;
+  }
+
+  .navbar-nav {
+    padding: 0.75rem 0;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.6rem 0;
+  }
+
+  .theme-toggle {
+    margin: 0.5rem 0 0.5rem 0;
+  }
+
+  .product-card .card-body {
+    padding: 0.85rem;
+  }
+
+  .product-card .card-title {
+    font-size: 0.9rem;
+  }
+
+  .tile {
+    min-height: 110px;
+  }
+}
